@@ -1,0 +1,51 @@
+{
+ "name": "lumberjack",
+ "description": "Red/black buffalo plaid shirt with rolled sleeves and suspenders, full-length dark jeans with cuffs, laced brown boots, ginger hair and beard. Keeps the original belt, skin and wristband.",
+ "layers": [
+  {"name": "neck", "note": "keep the V-neck skin", "region": {"parts": ["torso"], "faces": ["front"], "y": ["neckline", null], "mask": "skin"}, "fill": {"type": "keep"}},
+
+  {"name": "shirt", "region": {"any": [{"parts": ["torso"], "y": ["shirt_bottom", null]}, {"parts": ["arm"], "y": ["sleeve_end", null]}], "not": ["neck"]},
+   "fill": {"type": "plaid", "colors": [[176, 38, 36], [96, 22, 24], [34, 16, 18]], "period": 0.061}},
+  {"note": "rolled sleeve cuff", "region": {"parts": ["arm"], "y": ["sleeve_end", "sleeve_end+0.0223"]}, "fill": {"type": "tint", "mul": 1.18, "add": 8}},
+  {"note": "cuff crease", "region": {"parts": ["arm"], "y": ["sleeve_end+0.0156", "sleeve_end+0.0223"]}, "fill": {"type": "tint", "mul": 0.55}},
+  {"note": "bare forearms: clear torn-sleeve leftovers and stains, keep the wristband (left arm only)",
+   "region": {"parts": ["arm"], "y": [null, "sleeve_end"], "any": [
+     {"orig": {"blue_dominant": true}},
+     {"y": ["sleeve_end-0.0278", null]},
+     {"mask": "stain", "parts": ["arm_r"], "py": [0.007, 1]},
+     {"mask": "stain", "parts": ["arm_l"], "py": [0.007, 0.213]},
+     {"mask": "stain", "parts": ["arm_l"], "py": [0.323, 1]}]},
+   "fill": {"type": "skin"}},
+
+  {"name": "placket", "region": {"parts": ["torso"], "faces": ["front"], "across_abs": [0, 0.041], "y": ["shirt_bottom", null], "py": [0, 0.828]}, "fill": {"type": "tint", "mul": 0.6}},
+  {"note": "buttons", "region": {"parts": ["torso"], "faces": ["front"], "across_abs": [0, 0.041], "y": ["shirt_bottom", null], "py": [0, 0.828], "y_period": {"period": 0.0473, "on": 0.01, "from": "shirt_bottom"}},
+   "fill": {"type": "solid", "color": [150, 140, 130], "noise": 0, "coarse": 0}},
+  {"note": "collar outline", "region": {"parts": ["torso"], "faces": ["front"], "py": [0.757, 1], "not": ["neck"], "touching": "neck"}, "fill": {"type": "tint", "mul": 0.5}},
+
+  {"name": "straps", "region": {"parts": ["torso"], "faces": ["front", "back", "top"], "y": ["shirt_bottom", null], "across_abs": [0.293, 0.43], "not": ["neck"]},
+   "fill": {"type": "solid", "color": [92, 54, 28], "noise": 0.05, "coarse": 0.02}},
+  {"note": "strap edges", "region": {"any": [{"across_abs": [0.293, 0.317]}, {"across_abs": [0.406, 0.43]}], "parts": ["torso"], "faces": ["front", "back", "top"], "y": ["shirt_bottom", null], "not": ["neck"]}, "fill": {"type": "tint", "mul": 0.7}},
+  {"note": "brass clips", "region": {"parts": ["torso"], "faces": ["front", "back"], "across_abs": [0.293, 0.43], "py": [0.446, 0.496]}, "fill": {"type": "solid", "color": [196, 156, 72], "noise": 0, "coarse": 0}},
+
+  {"note": "belt", "region": {"parts": ["torso"], "y": ["belt_bottom", "shirt_bottom"]}, "fill": {"type": "keep"}},
+
+  {"name": "pants", "region": {"any": [{"parts": ["torso"], "y": [null, "belt_bottom"]}, {"parts": ["leg"], "y": ["boot_top", null], "not_faces": ["bottom"]}]},
+   "fill": {"type": "solid", "color": [50, 72, 112], "pattern": "twill", "noise": 0.08, "coarse": 0.05}},
+  {"note": "faded knees", "region": {"parts": ["leg", "torso"], "faces": ["front"], "y": [null, "belt_bottom"], "not_faces": ["bottom"]},
+   "fill": {"type": "fade", "color": [82, 106, 146], "center": "knee", "width": 0.039, "strength": 0.6, "noise": 0.08, "coarse": 0.04}},
+  {"note": "side seam", "region": {"parts": ["leg"], "faces": ["sides"], "y": ["boot_top", null], "across_abs": [0, 0.04]}, "fill": {"type": "tint", "mul": 0.75}},
+  {"note": "rolled jean cuffs", "region": {"parts": ["leg"], "y": ["boot_top", "boot_top+0.0278"], "not_faces": ["bottom"]}, "fill": {"type": "solid", "color": [82, 106, 146], "noise": 0.06, "coarse": 0.03}},
+  {"note": "cuff fold line", "region": {"parts": ["leg"], "y": ["boot_top+0.0239", "boot_top+0.0317"], "not_faces": ["bottom"]}, "fill": {"type": "tint", "mul": 0.6}},
+
+  {"name": "boots", "region": {"parts": ["leg"], "y": [null, "boot_top"], "not_faces": ["bottom"]}, "fill": {"type": "solid", "color": [118, 64, 32], "noise": 0.08, "coarse": 0.06}},
+  {"note": "toe cap", "region": {"parts": ["leg"], "faces": ["front"], "py": [0, 0.108]}, "fill": {"type": "tint", "mul": 0.85}},
+  {"note": "boot top band", "region": {"parts": ["leg"], "y": ["boot_top-0.0111", "boot_top"], "not_faces": ["bottom"]}, "fill": {"type": "solid", "color": [74, 38, 20], "noise": 0.05, "coarse": 0.03}},
+  {"note": "laces", "region": {"parts": ["leg"], "faces": ["front"], "py": [0.0955, 1], "y": [null, "boot_top-0.0111"], "across_abs": [0, 0.28], "y_period": {"period": 0.0195, "on": 0.0067, "from": 0.0412}},
+   "fill": {"type": "solid", "color": [206, 168, 104], "noise": 0, "coarse": 0}},
+  {"note": "lace gap", "region": {"parts": ["leg"], "faces": ["front"], "py": [0.0955, 1], "y": [null, "boot_top-0.0111"], "across_abs": [0, 0.075], "y_period": {"period": 0.0195, "on": 0.0067, "from": 0.0412, "invert": true}},
+   "fill": {"type": "solid", "color": [74, 38, 20], "noise": 0, "coarse": 0}},
+  {"note": "soles", "region": {"parts": ["leg"], "any": [{"y": [null, "sole"]}, {"faces": ["bottom"]}]}, "fill": {"type": "solid", "color": [44, 30, 22], "noise": 0.05, "coarse": 0.02}},
+
+  {"note": "hair, beard, eyebrows -> ginger", "region": {"parts": ["head"], "mask": "hair"}, "fill": {"type": "ramp", "dark": [58, 20, 8], "light": [192, 84, 34], "lum_max": 80}}
+ ]
+}
