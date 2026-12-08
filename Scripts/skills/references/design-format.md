@@ -38,6 +38,11 @@ There are two kinds of number, and mixing them up is the easiest mistake:
   the top cap of a box usually starts a few percent below, so a band "at the
   very top of the front" is something like `py [0.93, 1]`. Check the texel
   counts in the log.
+- **Arms in a T-pose** lie along x, so `y` can't split them into shoulder /
+  forearm / hand. Use `across` (along the arm, mirrored between `arm_r` and
+  `arm_l`). The arm's `sides` faces are its two end caps, the hand end and the
+  shoulder end. `py` runs across the arm's thickness, so `py [0, 0.2]` on its
+  front/back faces is the underside strip that faces the body when the arm hangs.
 
 ## Region keys (all optional, combined with AND)
 
@@ -49,6 +54,7 @@ There are two kinds of number, and mixing them up is the easiest mistake:
 | `py` | `[low, high]` part-local height |
 | `across`, `across_abs` | `[low, high]` part-local width position |
 | `y_period` | `{"period": p, "on": w, "from": y, "invert": false}` – horizontal bands of height `w` every `p` starting at `from` (buttons, laces, stripes on one part) |
+| `row_period` | `{"period": n, "on": k, "offset": 0, "from": y, "invert": false}` – the same, counted in **texel rows** (per part and face, upwards from the first row at or above `from`). Use it for pixel-exact patterns (braids, chevrons, 1-px stripes): rows are often unevenly spaced on the body, so a `y_period` thinner than ~2 rows drops or doubles rows |
 | `mask` | `skin`, `not_skin`, `hair`, `eyes`, `stain`, `all`, or a list of them (AND) – judged on the **original** texture colours |
 | `orig` | colour test on the original texel: `{"lum": [lo, hi], "sat": [lo, hi], "hue": [lo, hi], "blue_dominant": true}` (lum 0–255, sat 0–1, hue degrees; hue ranges may wrap, e.g. `[330, 30]`) |
 | `not` | list of earlier layer names whose texels are excluded |

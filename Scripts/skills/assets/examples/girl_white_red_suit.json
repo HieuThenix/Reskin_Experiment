@@ -1,0 +1,1133 @@
+{
+ "name": "white_red_heroine",
+ "description": "White bodysuit, red ribbed side panels, red chevron chest emblem, red sleeves with segmented forearms and cuffs, red belt, red segmented knee boots, copper hair.",
+ "layers": [
+  {
+   "note": "white bodysuit everywhere",
+   "region": {
+    "parts": [
+     "torso",
+     "arm",
+     "leg"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     236,
+     236,
+     242
+    ],
+    "noise": 0.03,
+    "coarse": 0.02
+   },
+   "name": "suit"
+  },
+  {
+   "note": "red side panels",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "y": [
+     0.36,
+     0.6
+    ],
+    "any": [
+     {
+      "faces": [
+       "sides"
+      ]
+     },
+     {
+      "faces": [
+       "front",
+       "back"
+      ],
+      "across_abs": [
+       0.84,
+       1
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     196,
+     30,
+     40
+    ],
+    "noise": 0.04,
+    "coarse": 0.02
+   },
+   "name": "side"
+  },
+  {
+   "note": "side panel ribs",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "y": [
+     0.36,
+     0.6
+    ],
+    "any": [
+     {
+      "faces": [
+       "sides"
+      ]
+     },
+     {
+      "faces": [
+       "front",
+       "back"
+      ],
+      "across_abs": [
+       0.84,
+       1
+      ]
+     }
+    ],
+    "y_period": {
+     "period": 0.016,
+     "on": 0.005,
+     "from": 0.36
+    }
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.7
+   }
+  },
+  {
+   "note": "side panel edge",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front",
+     "back"
+    ],
+    "y": [
+     0.36,
+     0.6
+    ],
+    "across_abs": [
+     0.84,
+     0.87
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     140,
+     18,
+     28
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "red shoulder yoke",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "any": [
+     {
+      "faces": [
+       "top"
+      ]
+     },
+     {
+      "faces": [
+       "sides"
+      ],
+      "y": [
+       0.6,
+       null
+      ]
+     },
+     {
+      "faces": [
+       "front",
+       "back"
+      ],
+      "y": [
+       0.6,
+       null
+      ],
+      "across_abs": [
+       0.72,
+       1
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     196,
+     30,
+     40
+    ],
+    "noise": 0.04,
+    "coarse": 0.02
+   },
+   "name": "yoke"
+  },
+  {
+   "note": "chest chevron (original emblem, no letter)",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "any": [
+     {
+      "py": [
+       0.9,
+       1.0
+      ],
+      "across_abs": [
+       0.56,
+       0.8
+      ]
+     },
+     {
+      "py": [
+       0.84,
+       0.9
+      ],
+      "across_abs": [
+       0.46,
+       0.7
+      ]
+     },
+     {
+      "py": [
+       0.78,
+       0.84
+      ],
+      "across_abs": [
+       0.36,
+       0.6
+      ]
+     },
+     {
+      "py": [
+       0.72,
+       0.78
+      ],
+      "across_abs": [
+       0.26,
+       0.5
+      ]
+     },
+     {
+      "py": [
+       0.66,
+       0.72
+      ],
+      "across_abs": [
+       0.16,
+       0.4
+      ]
+     },
+     {
+      "py": [
+       0.6,
+       0.66
+      ],
+      "across_abs": [
+       0.06,
+       0.3
+      ]
+     },
+     {
+      "py": [
+       0.54,
+       0.6
+      ],
+      "across_abs": [
+       0.0,
+       0.2
+      ]
+     },
+     {
+      "py": [
+       0.5,
+       0.54
+      ],
+      "across_abs": [
+       0.0,
+       0.1
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     196,
+     30,
+     40
+    ],
+    "noise": 0.03,
+    "coarse": 0.01
+   },
+   "name": "chev"
+  },
+  {
+   "note": "chevron outline",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "not": [
+     "chev"
+    ],
+    "touching": "chev",
+    "py": [
+     0.45,
+     1
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     140,
+     18,
+     28
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "back chevron",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "back"
+    ],
+    "any": [
+     {
+      "py": [
+       0.9,
+       1.0
+      ],
+      "across_abs": [
+       0.56,
+       0.8
+      ]
+     },
+     {
+      "py": [
+       0.84,
+       0.9
+      ],
+      "across_abs": [
+       0.46,
+       0.7
+      ]
+     },
+     {
+      "py": [
+       0.78,
+       0.84
+      ],
+      "across_abs": [
+       0.36,
+       0.6
+      ]
+     },
+     {
+      "py": [
+       0.72,
+       0.78
+      ],
+      "across_abs": [
+       0.26,
+       0.5
+      ]
+     },
+     {
+      "py": [
+       0.66,
+       0.72
+      ],
+      "across_abs": [
+       0.16,
+       0.4
+      ]
+     },
+     {
+      "py": [
+       0.6,
+       0.66
+      ],
+      "across_abs": [
+       0.06,
+       0.3
+      ]
+     },
+     {
+      "py": [
+       0.54,
+       0.6
+      ],
+      "across_abs": [
+       0.0,
+       0.2
+      ]
+     },
+     {
+      "py": [
+       0.5,
+       0.54
+      ],
+      "across_abs": [
+       0.0,
+       0.1
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     196,
+     30,
+     40
+    ],
+    "noise": 0.03,
+    "coarse": 0.01
+   }
+  },
+  {
+   "note": "red belt",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "y": [
+     0.44,
+     0.462
+    ],
+    "not_faces": [
+     "top",
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     196,
+     30,
+     40
+    ],
+    "noise": 0.03,
+    "coarse": 0.01
+   },
+   "name": "belt"
+  },
+  {
+   "note": "belt edges",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "not_faces": [
+     "top",
+     "bottom"
+    ],
+    "any": [
+     {
+      "y": [
+       0.44,
+       0.445
+      ]
+     },
+     {
+      "y": [
+       0.457,
+       0.462
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     140,
+     18,
+     28
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "belt buckle",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.445,
+     0.457
+    ],
+    "across_abs": [
+     0,
+     0.12
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     250,
+     214,
+     110
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "leg outer stripe r",
+   "region": {
+    "parts": [
+     "leg_r"
+    ],
+    "faces": [
+     "right"
+    ],
+    "y": [
+     0.205,
+     null
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     196,
+     30,
+     40
+    ],
+    "noise": 0.04,
+    "coarse": 0.02
+   }
+  },
+  {
+   "note": "leg outer stripe l",
+   "region": {
+    "parts": [
+     "leg_l"
+    ],
+    "faces": [
+     "left"
+    ],
+    "y": [
+     0.205,
+     null
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     196,
+     30,
+     40
+    ],
+    "noise": 0.04,
+    "coarse": 0.02
+   }
+  },
+  {
+   "note": "leg stripe ribs",
+   "region": {
+    "any": [
+     {
+      "parts": [
+       "leg_r"
+      ],
+      "faces": [
+       "right"
+      ]
+     },
+     {
+      "parts": [
+       "leg_l"
+      ],
+      "faces": [
+       "left"
+      ]
+     }
+    ],
+    "y": [
+     0.205,
+     0.42
+    ],
+    "y_period": {
+     "period": 0.016,
+     "on": 0.005,
+     "from": 0.205
+    }
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.7
+   }
+  },
+  {
+   "note": "red knee boots",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "y": [
+     null,
+     0.205
+    ],
+    "not_faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     196,
+     30,
+     40
+    ],
+    "noise": 0.05,
+    "coarse": 0.03
+   },
+   "name": "boots"
+  },
+  {
+   "note": "boot top cuff",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "y": [
+     0.192,
+     0.205
+    ],
+    "not_faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     224,
+     62,
+     64
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "boot cuff shadow",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "y": [
+     0.186,
+     0.192
+    ],
+    "not_faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.6
+   }
+  },
+  {
+   "note": "boot shin segments",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "faces": [
+     "front",
+     "sides"
+    ],
+    "y": [
+     0.05,
+     0.18
+    ],
+    "y_period": {
+     "period": 0.032,
+     "on": 0.006,
+     "from": 0.06
+    }
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.72
+   }
+  },
+  {
+   "note": "boot front seam",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.03,
+     0.186
+    ],
+    "across_abs": [
+     0,
+     0.05
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.75
+   }
+  },
+  {
+   "note": "dark soles",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "any": [
+     {
+      "y": [
+       null,
+       0.022
+      ]
+     },
+     {
+      "faces": [
+       "bottom"
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     60,
+     20,
+     24
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "red sleeve (outer faces)",
+   "region": {
+    "parts": [
+     "arm"
+    ],
+    "faces": [
+     "top",
+     "front",
+     "back"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     196,
+     30,
+     40
+    ],
+    "noise": 0.04,
+    "coarse": 0.02
+   },
+   "name": "sleeve"
+  },
+  {
+   "note": "white inner sleeve band",
+   "region": {
+    "parts": [
+     "arm"
+    ],
+    "faces": [
+     "front",
+     "back"
+    ],
+    "py": [
+     0,
+     0.3
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     236,
+     236,
+     242
+    ],
+    "noise": 0.03,
+    "coarse": 0.02
+   }
+  },
+  {
+   "note": "forearm segments arm_r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "any": [
+     {
+      "across": [
+       0.15,
+       0.175
+      ]
+     },
+     {
+      "across": [
+       0.3,
+       0.325
+      ]
+     },
+     {
+      "across": [
+       0.45,
+       0.47500000000000003
+      ]
+     },
+     {
+      "across": [
+       0.6,
+       0.625
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.68
+   }
+  },
+  {
+   "note": "wrist cuff arm_r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     0.7,
+     0.84
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     224,
+     62,
+     64
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "wrist cuff edge arm_r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     0.82,
+     0.84
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     140,
+     18,
+     28
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "bare hand arm_r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "across": [
+     0.84,
+     1.0001
+    ]
+   },
+   "fill": {
+    "type": "skin",
+    "noise": 0.03,
+    "coarse": 0.02
+   }
+  },
+  {
+   "note": "shoulder shadow arm_r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     -1,
+     -0.86
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.85
+   }
+  },
+  {
+   "note": "forearm segments arm_l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "any": [
+     {
+      "across": [
+       -0.175,
+       -0.15
+      ]
+     },
+     {
+      "across": [
+       -0.325,
+       -0.3
+      ]
+     },
+     {
+      "across": [
+       -0.47500000000000003,
+       -0.45
+      ]
+     },
+     {
+      "across": [
+       -0.625,
+       -0.6
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.68
+   }
+  },
+  {
+   "note": "wrist cuff arm_l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     -0.84,
+     -0.7
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     224,
+     62,
+     64
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "wrist cuff edge arm_l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     -0.84,
+     -0.82
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     140,
+     18,
+     28
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "bare hand arm_l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "across": [
+     -1.0001,
+     -0.84
+    ]
+   },
+   "fill": {
+    "type": "skin",
+    "noise": 0.03,
+    "coarse": 0.02
+   }
+  },
+  {
+   "note": "shoulder shadow arm_l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     0.86,
+     1
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.85
+   }
+  },
+  {
+   "note": "arm underside shade",
+   "region": {
+    "parts": [
+     "arm"
+    ],
+    "faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.85
+   }
+  },
+  {
+   "note": "inner edge shade",
+   "region": {
+    "parts": [
+     "arm"
+    ],
+    "faces": [
+     "front",
+     "back"
+    ],
+    "py": [
+     0,
+     0.1
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.88
+   }
+  },
+  {
+   "note": "torso front edge shade",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front",
+     "back"
+    ],
+    "across_abs": [
+     0.78,
+     0.84
+    ],
+    "y": [
+     0.36,
+     0.6
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.9
+   }
+  },
+  {
+   "note": "hair -> copper red",
+   "region": {
+    "parts": [
+     "head"
+    ],
+    "mask": "hair"
+   },
+   "fill": {
+    "type": "ramp",
+    "dark": [
+     110,
+     30,
+     14
+    ],
+    "light": [
+     236,
+     118,
+     60
+    ],
+    "lum_max": 80
+   }
+  }
+ ]
+}

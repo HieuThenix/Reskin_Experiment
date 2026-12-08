@@ -2,7 +2,9 @@
 
 Copies new_image to <existing folder>/<new_name>, and writes its .meta by copying the
 existing texture's .meta with a fresh GUID (so Point filtering, size, compression,
-sprite settings etc. all match). Prints both GUIDs for swapping references.
+sprite settings etc. all match) and fresh spriteIDs. Works for sprites too (shop icons):
+clone the old icon. Prints both GUIDs for swapping references; a single-mode sprite is
+referenced as {fileID: 21300000, guid: <new guid>, type: 3}.
 
 usage: clone_texture_asset.py Assets/.../Existing.png new_image.png New_Name.png
 """
@@ -25,7 +27,9 @@ old_guid = re.search(r'^guid: ([0-9a-f]{32})', meta, re.M).group(1)
 new_guid = uuid.uuid4().hex
 shutil.copyfile(new_img, dest)
 with open(dest + '.meta', 'w', encoding='utf-8', newline='') as f:
-    f.write(meta.replace(f'guid: {old_guid}', f'guid: {new_guid}', 1))
+    meta = meta.replace(f'guid: {old_guid}', f'guid: {new_guid}', 1)
+    meta = re.sub(r'spriteID: (?!0{32})[0-9a-f]{32}', lambda m: 'spriteID: ' + uuid.uuid4().hex, meta)
+    f.write(meta)
 print(f'added   {dest}')
 print(f'old guid {old_guid}  ({os.path.basename(existing)})')
 print(f'new guid {new_guid}  ({new_name})')

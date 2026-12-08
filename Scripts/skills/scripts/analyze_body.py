@@ -211,15 +211,20 @@ def main(argv):
         i = argv.index('--front')
         front = argv[i + 1]
         del argv[i:i + 2]
+    zup = 0
+    if '--zup' in argv:
+        i = argv.index('--zup')
+        zup = int(argv[i + 1])
+        del argv[i:i + 2]
     tex_p, out_dir, *mesh_ps = argv
     os.makedirs(out_dir, exist_ok=True)
     tex = Image.open(tex_p)
-    meshes = [um.load(p) for p in mesh_ps]
+    meshes = [um.load(p, zup) for p in mesh_ps]
     islands, height = label_islands(meshes, front)
     H = height[1] - height[0]
     profile = dict(
         texture=os.path.abspath(tex_p), texture_size=list(tex.size),
-        meshes=[os.path.abspath(p) for p in mesh_ps], front=front, height=height,
+        meshes=[os.path.abspath(p) for p in mesh_ps], front=front, zup=zup, height=height,
         landmarks=guess_landmarks(islands),
         landmarks_status='guessed from proportions - check against report.txt and views.png',
         skin=dict(color=skin_reference(tex), tol=60),

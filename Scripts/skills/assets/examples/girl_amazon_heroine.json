@@ -1,0 +1,933 @@
+{
+ "name": "amazon_heroine",
+ "description": "Strapless red top with gold trim, gold belt, pleated blue skirt, bare arms with silver/gold bracers, red knee boots with gold bands, gold headband, dark brown hair. Original face kept.",
+ "layers": [
+  {
+   "note": "bare skin everywhere on body first (clears old jacket, shorts, shoes)",
+   "region": {
+    "parts": [
+     "torso",
+     "arm",
+     "leg"
+    ]
+   },
+   "fill": {
+    "type": "skin",
+    "noise": 0.03,
+    "coarse": 0.02
+   }
+  },
+  {
+   "name": "top",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "y": [
+     0.47,
+     0.662
+    ],
+    "not_faces": [
+     "top",
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     178,
+     28,
+     40
+    ],
+    "noise": 0.06,
+    "coarse": 0.04
+   }
+  },
+  {
+   "note": "corset side shading",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front",
+     "back"
+    ],
+    "y": [
+     0.47,
+     0.662
+    ],
+    "across_abs": [
+     0.8,
+     1
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.8
+   }
+  },
+  {
+   "note": "corset centre seam",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.47,
+     0.64
+    ],
+    "across_abs": [
+     0,
+     0.03
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.72
+   }
+  },
+  {
+   "note": "gold top trim",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "y": [
+     0.645,
+     0.662
+    ],
+    "not_faces": [
+     "top",
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     228,
+     178,
+     62
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "gold trim shadow",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "y": [
+     0.637,
+     0.645
+    ],
+    "not_faces": [
+     "top",
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     130,
+     16,
+     26
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "name": "belt",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "y": [
+     0.439,
+     0.47
+    ],
+    "not_faces": [
+     "top",
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     222,
+     172,
+     58
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "belt edges",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "any": [
+     {
+      "y": [
+       0.439,
+       0.445
+      ]
+     },
+     {
+      "y": [
+       0.464,
+       0.47
+      ]
+     }
+    ],
+    "not_faces": [
+     "top",
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     168,
+     118,
+     34
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "belt buckle",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.445,
+     0.464
+    ],
+    "across_abs": [
+     0,
+     0.14
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     250,
+     214,
+     110
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "name": "skirt",
+   "region": {
+    "any": [
+     {
+      "parts": [
+       "torso"
+      ],
+      "y": [
+       null,
+       0.439
+      ]
+     },
+     {
+      "parts": [
+       "leg"
+      ],
+      "y": [
+       0.313,
+       null
+      ],
+      "not_faces": [
+       "bottom"
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "stripes",
+    "colors": [
+     [
+      32,
+      70,
+      168
+     ],
+     [
+      24,
+      52,
+      132
+     ]
+    ],
+    "period": 0.024,
+    "direction": "vertical"
+   }
+  },
+  {
+   "note": "skirt hem trim",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "y": [
+     0.313,
+     0.325
+    ],
+    "not_faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     228,
+     178,
+     62
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "name": "boots",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "y": [
+     null,
+     0.217
+    ],
+    "not_faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     176,
+     26,
+     38
+    ],
+    "noise": 0.06,
+    "coarse": 0.04
+   }
+  },
+  {
+   "note": "boot gold top band",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "y": [
+     0.199,
+     0.217
+    ],
+    "not_faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     228,
+     178,
+     62
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "boot gold band shadow",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "y": [
+     0.192,
+     0.199
+    ],
+    "not_faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.6
+   }
+  },
+  {
+   "note": "gold knee plate",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.15,
+     0.192
+    ],
+    "across_abs": [
+     0,
+     0.5
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     222,
+     170,
+     56
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "knee plate lower edge",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.15,
+     0.156
+    ],
+    "across_abs": [
+     0,
+     0.5
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.65
+   }
+  },
+  {
+   "note": "thin front seam",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.03,
+     0.15
+    ],
+    "across_abs": [
+     0,
+     0.05
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.7
+   }
+  },
+  {
+   "note": "gold sole",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "any": [
+     {
+      "y": [
+       null,
+       0.022
+      ]
+     },
+     {
+      "faces": [
+       "bottom"
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     176,
+     128,
+     40
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "arm shading: inner edge occlusion (faces the torso when hanging)",
+   "region": {
+    "parts": [
+     "arm"
+    ],
+    "faces": [
+     "front",
+     "back"
+    ],
+    "py": [
+     0,
+     0.22
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.86
+   }
+  },
+  {
+   "note": "arm shading: inner edge deeper line",
+   "region": {
+    "parts": [
+     "arm"
+    ],
+    "faces": [
+     "front",
+     "back"
+    ],
+    "py": [
+     0,
+     0.08
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.9
+   }
+  },
+  {
+   "note": "arm shading: outer edge rounding",
+   "region": {
+    "parts": [
+     "arm"
+    ],
+    "faces": [
+     "front",
+     "back"
+    ],
+    "py": [
+     0.86,
+     1
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.93
+   }
+  },
+  {
+   "note": "arm shading: underside (inner face)",
+   "region": {
+    "parts": [
+     "arm"
+    ],
+    "faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.82
+   }
+  },
+  {
+   "note": "arm shading: shoulder shadow under the top",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     -1,
+     -0.86
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.88
+   }
+  },
+  {
+   "note": "arm shading: shoulder shadow under the top (left)",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     0.86,
+     1
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.88
+   }
+  },
+  {
+   "note": "arm shading: elbow crease r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "faces": [
+     "front"
+    ],
+    "across": [
+     0.0,
+     0.05
+    ],
+    "py": [
+     0.15,
+     0.85
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.9
+   }
+  },
+  {
+   "note": "arm shading: elbow crease l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "faces": [
+     "front"
+    ],
+    "across": [
+     -0.05,
+     0.0
+    ],
+    "py": [
+     0.15,
+     0.85
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.9
+   }
+  },
+  {
+   "name": "bracer_r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "across": [
+     0.3,
+     0.82
+    ],
+    "not_faces": [
+     "sides"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     206,
+     210,
+     220
+    ],
+    "noise": 0.04,
+    "coarse": 0.02
+   }
+  },
+  {
+   "note": "bracer gold edges r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "any": [
+     {
+      "across": [
+       0.3,
+       0.37
+      ]
+     },
+     {
+      "across": [
+       0.76,
+       0.82
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     228,
+     178,
+     62
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "bracer grooves r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "any": [
+     {
+      "across": [
+       0.5,
+       0.52
+      ]
+     },
+     {
+      "across": [
+       0.62,
+       0.64
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.75
+   }
+  },
+  {
+   "name": "bracer_l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "across": [
+     -0.82,
+     -0.3
+    ],
+    "not_faces": [
+     "sides"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     206,
+     210,
+     220
+    ],
+    "noise": 0.04,
+    "coarse": 0.02
+   }
+  },
+  {
+   "note": "bracer gold edges l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "any": [
+     {
+      "across": [
+       -0.37,
+       -0.3
+      ]
+     },
+     {
+      "across": [
+       -0.82,
+       -0.76
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     228,
+     178,
+     62
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "bracer grooves l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "any": [
+     {
+      "across": [
+       -0.52,
+       -0.5
+      ]
+     },
+     {
+      "across": [
+       -0.64,
+       -0.62
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.75
+   }
+  },
+  {
+   "note": "arm shading: shadow below bracer r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     0.82,
+     0.87
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.84
+   }
+  },
+  {
+   "note": "arm shading: shadow below bracer l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     -0.87,
+     -0.82
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.84
+   }
+  },
+  {
+   "note": "gold headband on forehead skin",
+   "region": {
+    "parts": [
+     "head"
+    ],
+    "y": [
+     0.866,
+     0.884
+    ],
+    "mask": "skin"
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     228,
+     178,
+     62
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "headband centre gem (red, round-ish)",
+   "region": {
+    "parts": [
+     "head"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.868,
+     0.882
+    ],
+    "across_abs": [
+     0,
+     0.08
+    ],
+    "mask": "skin"
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     200,
+     30,
+     44
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "hair -> dark brown",
+   "region": {
+    "parts": [
+     "head"
+    ],
+    "mask": "hair"
+   },
+   "fill": {
+    "type": "ramp",
+    "dark": [
+     26,
+     14,
+     12
+    ],
+    "light": [
+     104,
+     58,
+     40
+    ],
+    "lum_max": 80
+   }
+  }
+ ]
+}

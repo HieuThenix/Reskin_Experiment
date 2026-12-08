@@ -1,0 +1,1032 @@
+{
+ "name": "mystic_sorcerer",
+ "description": "Navy tunic with lighter chest panel and dark Y pattern, high collar, round gold amulet, wrapped gold sash with a tail hanging over the left thigh, tunic skirt to mid-thigh, navy leggings and soft boots, gold gloves with dark sleeve cuffs. No cloak.",
+ "layers": [
+  {
+   "note": "navy tunic and leggings",
+   "region": {
+    "parts": [
+     "torso",
+     "leg",
+     "arm"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     38,
+     56,
+     112
+    ],
+    "noise": 0.05,
+    "coarse": 0.03
+   },
+   "name": "suit"
+  },
+  {
+   "note": "side shading",
+   "region": {
+    "parts": [
+     "torso",
+     "leg"
+    ],
+    "faces": [
+     "front",
+     "back"
+    ],
+    "across_abs": [
+     0.84,
+     1
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.82
+   }
+  },
+  {
+   "note": "sides darker",
+   "region": {
+    "parts": [
+     "torso",
+     "leg"
+    ],
+    "faces": [
+     "sides"
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.88
+   }
+  },
+  {
+   "note": "chest panel",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.53,
+     null
+    ],
+    "across_abs": [
+     0,
+     0.62
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     62,
+     86,
+     150
+    ],
+    "noise": 0.04,
+    "coarse": 0.02
+   }
+  },
+  {
+   "note": "Y pattern stem",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "py": [
+     0.3,
+     0.64
+    ],
+    "across_abs": [
+     0,
+     0.05
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     22,
+     32,
+     70
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "Y pattern arms",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "any": [
+     {
+      "py": [
+       0.62,
+       0.68
+      ],
+      "across_abs": [
+       0.03,
+       0.17
+      ]
+     },
+     {
+      "py": [
+       0.68,
+       0.74
+      ],
+      "across_abs": [
+       0.13,
+       0.27
+      ]
+     },
+     {
+      "py": [
+       0.74,
+       0.8
+      ],
+      "across_abs": [
+       0.23,
+       0.37
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     22,
+     32,
+     70
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "chest panel edge",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.53,
+     null
+    ],
+    "across_abs": [
+     0.62,
+     0.67
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     22,
+     32,
+     70
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "high collar",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "top"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     22,
+     32,
+     70
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "collar band",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "not_faces": [
+     "top",
+     "bottom"
+    ],
+    "py": [
+     0.94,
+     1.01
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     22,
+     32,
+     70
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "gold amulet",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "any": [
+     {
+      "py": [
+       0.81,
+       0.935
+      ],
+      "across_abs": [
+       0,
+       0.12
+      ]
+     },
+     {
+      "py": [
+       0.83,
+       0.915
+      ],
+      "across_abs": [
+       0,
+       0.18
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     214,
+     160,
+     56
+    ],
+    "noise": 0,
+    "coarse": 0
+   },
+   "name": "amu"
+  },
+  {
+   "note": "amulet centre",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "py": [
+     0.855,
+     0.89
+    ],
+    "across_abs": [
+     0,
+     0.06
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     244,
+     204,
+     110
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "amulet rim",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "not": [
+     "amu"
+    ],
+    "touching": "amu",
+    "py": [
+     0.8,
+     1
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     150,
+     104,
+     30
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "gold sash",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "y": [
+     0.43,
+     0.485
+    ],
+    "not_faces": [
+     "top",
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     214,
+     160,
+     56
+    ],
+    "noise": 0.04,
+    "coarse": 0.02
+   },
+   "name": "sash"
+  },
+  {
+   "note": "sash folds",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "not_faces": [
+     "top",
+     "bottom"
+    ],
+    "y_period": {
+     "period": 0.014,
+     "on": 0.004,
+     "from": 0.433
+    },
+    "y": [
+     0.433,
+     0.482
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.75
+   }
+  },
+  {
+   "note": "sash top/bottom edge",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "not_faces": [
+     "top",
+     "bottom"
+    ],
+    "any": [
+     {
+      "y": [
+       0.43,
+       0.434
+      ]
+     },
+     {
+      "y": [
+       0.481,
+       0.485
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     150,
+     104,
+     30
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "tunic skirt",
+   "region": {
+    "any": [
+     {
+      "parts": [
+       "torso"
+      ],
+      "y": [
+       null,
+       0.43
+      ]
+     },
+     {
+      "parts": [
+       "leg"
+      ],
+      "y": [
+       0.3,
+       null
+      ],
+      "not_faces": [
+       "bottom"
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     62,
+     86,
+     150
+    ],
+    "noise": 0.05,
+    "coarse": 0.03
+   },
+   "name": "skirt"
+  },
+  {
+   "note": "skirt side split shading",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "faces": [
+     "sides"
+    ],
+    "y": [
+     0.3,
+     null
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.85
+   }
+  },
+  {
+   "note": "skirt hem",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "y": [
+     0.3,
+     0.31
+    ],
+    "not_faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     22,
+     32,
+     70
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "sash tail torso",
+   "region": {
+    "parts": [
+     "torso"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     null,
+     0.43
+    ],
+    "across": [
+     -0.75,
+     -0.25
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     214,
+     160,
+     56
+    ],
+    "noise": 0.04,
+    "coarse": 0.02
+   }
+  },
+  {
+   "note": "sash tail leg",
+   "region": {
+    "parts": [
+     "leg_l"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.26,
+     null
+    ],
+    "across": [
+     -0.9,
+     0.4
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     214,
+     160,
+     56
+    ],
+    "noise": 0.04,
+    "coarse": 0.02
+   },
+   "name": "tail"
+  },
+  {
+   "note": "sash tail folds",
+   "region": {
+    "parts": [
+     "torso",
+     "leg_l"
+    ],
+    "faces": [
+     "front"
+    ],
+    "any": [
+     {
+      "parts": [
+       "torso"
+      ],
+      "across": [
+       -0.45,
+       -0.42
+      ]
+     },
+     {
+      "parts": [
+       "leg_l"
+      ],
+      "across": [
+       -0.35,
+       -0.31
+      ]
+     },
+     {
+      "parts": [
+       "leg_l"
+      ],
+      "across": [
+       0.05,
+       0.09
+      ]
+     }
+    ],
+    "y": [
+     0.26,
+     0.43
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.75
+   }
+  },
+  {
+   "note": "sash tail scalloped end",
+   "region": {
+    "parts": [
+     "leg_l"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.26,
+     0.27
+    ],
+    "across": [
+     -0.9,
+     0.4
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     150,
+     104,
+     30
+    ],
+    "noise": 0,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "leg seam",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "faces": [
+     "front"
+    ],
+    "y": [
+     0.02,
+     0.3
+    ],
+    "across_abs": [
+     0,
+     0.03
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.82
+   }
+  },
+  {
+   "note": "navy boots",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "y": [
+     null,
+     0.12
+    ],
+    "not_faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     22,
+     32,
+     70
+    ],
+    "noise": 0.04,
+    "coarse": 0.02
+   }
+  },
+  {
+   "note": "boot top line",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "y": [
+     0.115,
+     0.12
+    ],
+    "not_faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.7
+   }
+  },
+  {
+   "note": "soles",
+   "region": {
+    "parts": [
+     "leg"
+    ],
+    "any": [
+     {
+      "y": [
+       null,
+       0.0156
+      ]
+     },
+     {
+      "faces": [
+       "bottom"
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     12,
+     14,
+     26
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "sleeve cuff arm_r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     0.02,
+     0.14
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     22,
+     32,
+     70
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "gold glove arm_r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "any": [
+     {
+      "across": [
+       0.14,
+       1.0001
+      ]
+     },
+     {
+      "faces": [
+       "sides"
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     214,
+     160,
+     56
+    ],
+    "noise": 0.04,
+    "coarse": 0.03
+   }
+  },
+  {
+   "note": "glove top edge arm_r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     0.14,
+     0.19
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     244,
+     204,
+     110
+    ],
+    "noise": 0.02,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "glove wrist crease arm_r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     0.6,
+     0.63
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.78
+   }
+  },
+  {
+   "note": "shoulder seam arm_r",
+   "region": {
+    "parts": [
+     "arm_r"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     -0.62,
+     -0.58
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.8
+   }
+  },
+  {
+   "note": "sleeve cuff arm_l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     -0.14,
+     -0.02
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     22,
+     32,
+     70
+    ],
+    "noise": 0.03,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "gold glove arm_l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "any": [
+     {
+      "across": [
+       -1.0001,
+       -0.14
+      ]
+     },
+     {
+      "faces": [
+       "sides"
+      ]
+     }
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     214,
+     160,
+     56
+    ],
+    "noise": 0.04,
+    "coarse": 0.03
+   }
+  },
+  {
+   "note": "glove top edge arm_l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     -0.19,
+     -0.14
+    ]
+   },
+   "fill": {
+    "type": "solid",
+    "color": [
+     244,
+     204,
+     110
+    ],
+    "noise": 0.02,
+    "coarse": 0
+   }
+  },
+  {
+   "note": "glove wrist crease arm_l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     -0.63,
+     -0.6
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.78
+   }
+  },
+  {
+   "note": "shoulder seam arm_l",
+   "region": {
+    "parts": [
+     "arm_l"
+    ],
+    "not_faces": [
+     "sides"
+    ],
+    "across": [
+     0.58,
+     0.62
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.8
+   }
+  },
+  {
+   "note": "arm underside shade",
+   "region": {
+    "parts": [
+     "arm"
+    ],
+    "faces": [
+     "bottom"
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.82
+   }
+  },
+  {
+   "note": "arm edge shade",
+   "region": {
+    "parts": [
+     "arm"
+    ],
+    "faces": [
+     "front",
+     "back"
+    ],
+    "across_abs": [
+     0.85,
+     1
+    ]
+   },
+   "fill": {
+    "type": "tint",
+    "mul": 0.88
+   }
+  }
+ ]
+}

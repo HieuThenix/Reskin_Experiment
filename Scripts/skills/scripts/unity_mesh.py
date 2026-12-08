@@ -1,10 +1,15 @@
 """Read a text-serialized Unity Mesh .asset and render it with a texture.
 
-  load(path)                                  -> dict(pos, uv, tris)
+  load(path, zup=0)                           -> dict(pos, uv, tris); zup=+1/-1 turns a Z-up mesh Y-up
+  resolve(path)                               -> path, or the one file with that name under ./Assets if it moved
   outward(mesh)                               -> per-triangle unit normals pointing out of the mesh
   render(meshes, tex, yaw, size, front)       -> PIL image, orthographic, z-buffered
   views(meshes, tex, size, front)             -> labelled sheet: front | right side | back
   uv_overlay(meshes, tex, scale)              -> texture upscaled with UV triangle edges drawn
+
+Z-up meshes (exported from Blender etc. without axis conversion; report.txt shows the
+body's long axis on z): pass zup=+1 or -1 (new z = zup * old y). Try -1 first; if the
+face ends up in the back view, the other sign is right.
 
 Camera conventions: Y is up, the character faces `front` ('+z' is Unity's forward).
 yaw=0 looks at the character's face, so its right hand appears on the viewer's left.
@@ -12,7 +17,7 @@ yaw=0 looks at the character's face, so its right hand appears on the viewer's l
 Limits: text-serialized meshes only (no FBX, no binary or compressed meshes); all
 submeshes use the one texture; material tiling/offset is ignored; alpha is cutout (>50%).
 
-usage: unity_mesh.py texture.png out_dir mesh.asset [mesh.asset ...] [--front +z|-z]
+usage: unity_mesh.py texture.png out_dir mesh.asset [mesh.asset ...] [--front +z|-z] [--zup 1|-1]
   writes <out_dir>/views.png (front, right side, back) and <out_dir>/uv_overlay.png
 """
 import os
@@ -28,7 +33,32 @@ FMT = {0: ('<f4', 4), 1: ('<f2', 2), 2: ('u1', 1), 3: ('i1', 1), 4: ('<u2', 2),
 NORM = {2: 255.0, 3: 127.0, 4: 65535.0, 5: 32767.0}      # UNorm/SNorm formats
 
 
-def load(path):
+def resolve(path, must_contain=None):
+    """Return path if it exists; otherwise look for a single file with the same name
+    under ./Assets (Unity projects get reorganised; profiles keep absolute paths).
+    must_contain: text a candidate must include (e.g. '--- !u!43 ' = Mesh for meshes,
+    since a Sprite .asset can share a mesh's name and also has vertex data)."""
+    if os.path.exists(path):
+        return path
+    name = os.path.basename(path.replace(chr(92), '/'))
+    hits = []
+    for root, _, files in os.walk('Assets'):
+        if name in files:
+            hits.append(os.path.join(root, name))
+    if must_contain and len(hits) > 1:
+        def has(p):
+            with open(p, encoding='utf-8', errors='ignore') as f:
+                return must_contain in f.read(200000)
+        hits = [h for h in hits if has(h)]
+    if len(hits) == 1:
+        print(f'note: {path} moved, using {hits[0]}', file=sys.stderr)
+        return hits[0]
+    raise FileNotFoundError(f'{path} not found' + (f'; several candidates: {hits}' if hits else
+                            ' (run from the Unity project root so ./Assets can be searched)'))
+
+
+def load(path, zup=0):
+    path = resolve(path, '--- !u!43 ')
     txt = open(path, encoding='utf-8').read()
     if 'm_VertexCount' not in txt:
         raise ValueError(f'{path}: not a text-serialized Unity Mesh asset')
@@ -67,7 +97,10 @@ def load(path):
     uv = channel(4)
     if uv is None:
         raise ValueError(f'{path}: mesh has no UV0 channel')
-    return dict(pos=channel(0)[:, :3], uv=uv[:, :2], tris=tris, name=os.path.basename(path))
+    pos = channel(0)[:, :3]
+    if zup:
+        pos = np.stack([pos[:, 0], pos[:, 2], float(zup) * pos[:, 1]], 1).astype(np.float32)
+    return dict(pos=pos, uv=uv[:, :2], tris=tris, name=os.path.basename(path))
 
 
 def outward(m):
@@ -169,10 +202,15 @@ if __name__ == '__main__':
         i = args.index('--front')
         front = args[i + 1]
         del args[i:i + 2]
+    zup = 0
+    if '--zup' in args:
+        i = args.index('--zup')
+        zup = int(args[i + 1])
+        del args[i:i + 2]
     tex_p, out_dir, *mesh_ps = args
     os.makedirs(out_dir, exist_ok=True)
     tex = Image.open(tex_p)
-    meshes = [load(p) for p in mesh_ps]
+    meshes = [load(p, zup) for p in mesh_ps]
     for m in meshes:
         print(m['name'], 'verts', len(m['pos']), 'tris', len(m['tris']),
               'pos min', m['pos'].min(0).round(3), 'max', m['pos'].max(0).round(3))

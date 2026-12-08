@@ -28,7 +28,7 @@ class Body:
         self.p = profile
         self.orig = np.asarray(tex.convert('RGBA'), np.float32)
         self.h, self.w = self.orig.shape[:2]
-        self.meshes = [um.load(m) for m in profile['meshes']]
+        self.meshes = [um.load(m, profile.get('zup', 0)) for m in profile['meshes']]
         T = tm.texel_map(self.meshes, (self.w, self.h))
         zs = -1.0 if profile.get('front', '+z') == '-z' else 1.0
         self.hit = T['hit']
@@ -151,6 +151,30 @@ def in_range(v, rng):
     return m
 
 
+def row_period(B, m, rp):
+    """Like y_period, but counted in texel rows, so a pattern lands exactly on the pixels even
+    where rows are unevenly spaced on the body. Rows are counted per part and face, upwards
+    from the first row at or above `from`; a row is on when (k - offset) % period < on."""
+    start = B.y_of(rp.get('from', 0.0))
+    keep = np.zeros(m.shape, bool)
+    for part in np.unique(B.part[m]):
+        for axis in range(3):
+            for sign in (-1, 1):
+                g = B.hit & (B.part == part) & (B.ax == axis) & (np.sign(B.nrm[..., axis]) == sign)
+                gm = g & m
+                if not gm.any():
+                    continue
+                rows = np.unique(np.nonzero(g)[0])
+                ys = np.array([B.pos[r, g[r], 1].mean() for r in rows])
+                order = np.argsort(ys)
+                k = np.arange(len(rows)) - np.searchsorted(ys[order], start)
+                on = ((k - rp.get('offset', 0)) % rp['period']) < rp['on']
+                sel = np.zeros(m.shape[0], bool)
+                sel[rows[order][on]] = True
+                keep |= gm & sel[:, None]
+    return ~keep & m if rp.get('invert') else keep
+
+
 def region(B, spec, named):
     m = B.hit.copy()
     if 'any' in spec:
@@ -182,6 +206,8 @@ def region(B, spec, named):
         ph = ((B.pos[..., 1] - start) / B.H) % yp['period']
         on = ph < yp['on']
         m &= ~on if yp.get('invert') else on
+    if 'row_period' in spec:
+        m &= row_period(B, m, spec['row_period'])
     if 'mask' in spec:
         for k in ([spec['mask']] if isinstance(spec['mask'], str) else spec['mask']):
             m &= B.masks[k]
@@ -290,15 +316,16 @@ def main(argv):
     prof_p, design_p, out_p = argv
     profile = json.load(open(prof_p, encoding='utf-8'))
     design = json.load(open(design_p, encoding='utf-8'))
-    tex = Image.open(opts.get('--texture', profile['texture']))
+    tex = Image.open(um.resolve(opts.get('--texture', profile['texture'])))
     B = Body(profile, tex)
     print(f"painting {design.get('name', design_p)} ({tex.size[0]}x{tex.size[1]}, "
           f"{B.density:.0f} texels per body height)")
     res = Image.fromarray(paint(B, design), 'RGBA')
+    import os
+    os.makedirs(os.path.dirname(os.path.abspath(out_p)), exist_ok=True)
     res.save(out_p)
     print('saved', out_p)
     if '--preview' in opts:
-        import os
         d = opts['--preview']
         os.makedirs(d, exist_ok=True)
         new = um.views(B.meshes, res, front=profile.get('front', '+z'))
